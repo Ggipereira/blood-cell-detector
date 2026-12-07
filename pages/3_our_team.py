@@ -1,20 +1,20 @@
+from pathlib import Path
+
 import streamlit as st
 
-st.set_page_config(page_title="BCD — Our Team", page_icon="👥", layout="centered")
-st.sidebar.title("📚 Navegação")
-st.title("👥 Our Team")
-st.write("Quem construiu o BCD.")
+IMAGES = Path(__file__).parent.parent / "images"
 
-team = [
-    {"name": "Guilherme Pereira", "photo": "images/guilherme.jpg"},
-    {"name": "Diogo Casquinha",   "photo": "images/diogo.jpg"},
-    {"name": "Gabriel Afonso",    "photo": "images/gabriel.jpg"},
-    {"name": "Vicente Soares",    "photo": "images/vicente.jpg"},
-]
+st.set_page_config(page_title="Our team | Blood Cell Detector", page_icon="🔬", layout="centered")
+st.title("Our team")
+st.write("The four students behind the Blood Cell Detector.")
 
-cols = st.columns(len(team))
+team = {
+    "Guilherme Pereira": "guilherme.jpg",
+    "Diogo Casquinha": "diogo.jpg",
+    "Gabriel Afonso": "gabriel.jpg",
+    "Vicente Soares": "vicente.jpg",
+}
 
-for col, member in zip(cols, team):
-    with col:
-        st.image(member["photo"], width=150)
-        st.subheader(member["name"])
+for column, (name, photo) in zip(st.columns(len(team)), team.items()):
+    column.image(IMAGES / photo, width=150)
+    column.markdown(f"**{name}**")
